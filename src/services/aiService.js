@@ -58,7 +58,9 @@ export async function askAI(question, contextData = "", history = []) {
 
     return response.data.choices[0].message.content;
   } catch (err) {
-    console.error("Groq AI error:", err);
+    if (err.response?.status === 429) {
+      return "⚠️ Grok AI hiện đang quá tải lượt dùng. Bạn hãy thử lại sau khoảng 15 phút nhé!";
+    }
     return "❌ Hệ thống Grok AI tạm thời gián đoạn. Vui lòng thử lại sau.";
   }
 }
